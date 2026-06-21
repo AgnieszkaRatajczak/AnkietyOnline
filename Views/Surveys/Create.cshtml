@@ -1,0 +1,52 @@
+﻿@model AnkietyOnline.ViewModels.CreateSurveyViewModels
+
+@{
+    ViewData["Title"] = "Nowa ankieta";
+}
+
+<h1>Nowa ankieta</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">Tytuł ankiety</label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <h4>Opcje odpowiedzi</h4>
+
+    <div id="options-container">
+        @for (int i = 0; i < Model.OptionTexts.Count; i++)
+        {
+            <div class="mb-2">
+                <input name="OptionTexts" value="@Model.OptionTexts[i]" class="form-control" placeholder="Opcja odpowiedzi" />
+            </div>
+        }
+    </div>
+
+    <button type="button" class="btn btn-outline-secondary" onclick="addOption()">Dodaj opcję</button>
+    <button type="submit" class="btn btn-primary">Zapisz ankietę</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function addOption() {
+            const container = document.getElementById("options-container");
+
+            const div = document.createElement("div");
+            div.classList.add("mb-2");
+
+            const input = document.createElement("input");
+            input.name = "OptionTexts";
+            input.classList.add("form-control");
+            input.placeholder = "Opcja odpowiedzi";
+
+            div.appendChild(input);
+            container.appendChild(div);
+        }
+    </script>
+}

@@ -1,0 +1,48 @@
+﻿@model IEnumerable<AnkietyOnline.Models.Survey>
+
+@{
+    ViewData["Title"] = "Lista ankiet";
+}
+
+<h1>Lista ankiet</h1>
+
+@if (User.IsInRole("Ankieter"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Utwórz nową ankietę</a>
+    </p>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tytuł</th>
+            <th>Liczba opcji</th>
+            <th>Data utworzenia</th>
+            <th>Akcje</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var survey in Model)
+        {
+            <tr>
+                <td>@survey.Title</td>
+                <td>@survey.Options.Count</td>
+                <td>@survey.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    @if (User.IsInRole("Respondent"))
+                    {
+                        <a asp-action="Vote" asp-route-id="@survey.Id" class="btn btn-success btn-sm">Głosuj</a>
+                    }
+
+                    <a asp-action="Results" asp-route-id="@survey.Id" class="btn btn-info btn-sm">Wyniki</a>
+
+                    @if (User.IsInRole("Ankieter"))
+                    {
+                        <a asp-action="AdminVotes" asp-route-id="@survey.Id" class="btn btn-secondary btn-sm">Lista głosów</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

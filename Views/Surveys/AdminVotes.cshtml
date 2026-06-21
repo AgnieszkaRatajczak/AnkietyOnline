@@ -1,0 +1,29 @@
+﻿@model IEnumerable<AnkietyOnline.Models.Vote>
+
+@{
+    ViewData["Title"] = "Lista głosów";
+}
+
+<h1>Lista głosów</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ankieta</th>
+            <th>Wybrana opcja</th>
+            <th>Respondent ID</th>
+            <th>Data głosu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var vote in Model)
+        {
+            <tr>
+                <td>@vote.Option?.Survey?.Title</td>
+                <td>@vote.Option?.Text</td>
+                <td>@vote.RespondentId</td>
+                <td>@vote.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>
